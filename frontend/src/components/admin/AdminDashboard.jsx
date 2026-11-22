@@ -32,7 +32,7 @@ import { getAllProjects } from "../../services/projects";
 import Loading from "../common/Loading";
 import Error from "../common/Error";
 import DashboardHeader from "./dashboard/DashboardHeader";
-import OverviewCards from "./dashboard/overviewCards";
+import OverviewCards from "./dashboard/OverviewCards";
 import LatestProject from "./dashboard/LatestProject";
 import LatestTask from "./dashboard/LatestTask";
 import ProjectChart from "./dashboard/ProjectChart";

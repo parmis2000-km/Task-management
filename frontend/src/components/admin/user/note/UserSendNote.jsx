@@ -22,10 +22,13 @@ export default function UserSendNote({ userId }) {
     mutationKey: ["privateNote"],
     mutationFn: (formData) => postUserNote(formData, setErr),
     onSuccess: (data) => {
-      queryClient.invalidateQueries({
-        queryKey: ["privateNote"],
-        queryKey: ["privateNotes", userId],
-      });
+     queryClient.invalidateQueries({
+  queryKey: ["privateNote"],
+});
+
+queryClient.invalidateQueries({
+  queryKey: ["privateNotes", userId],
+});
 
       toast.success(data?.message);
       setZod({});

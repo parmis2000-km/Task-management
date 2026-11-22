@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Navigate } from "react-router-dom";
 import Loading from "../components/common/Loading";
-import { getme } from "../services/getmefn";
+import { getme } from "../services/getMeFn";
 
 export default function ProtectedAdmin({ children }) {
 

@@ -5,15 +5,15 @@ import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined
 import { ChevronLeft } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { toast } from "react-toastify";
-import { formatPersianDate } from "../../../utils/toPersianDate";
+import { formatPersianDate } from "../../../../utils/toPersianDate";
 import DeleteBtn from "./DleteProjectBtn";
-import Loading from "../../common/Loading";
-import { getAllProjects } from "../../../services/projects";
+import Loading from "../../../common/Loading";
+import { getAllProjects } from "../../../../services/projects";
 
 export default function ProjectCard() {
-  const [number, setNumber] = useState();
+
   const navigate = useNavigate();
   const { data, isError, error, isPending } = useQuery({
     queryKey: ["projects"],
@@ -21,21 +21,21 @@ export default function ProjectCard() {
   });
 
   useEffect(() => {
-    if (data) {
-      setNumber(data.projectData.length);
-    }
+   
     if (isError) {
       toast.error(error.message);
       navigate(data.redirectTo);
     }
-  }, [data, isError, error]);
+  }, [data, isError, error , navigate]);
 
   if (isPending) {
     return <Loading />;
   }
   return (
     <div className="flex flex-wrap justify-center items-center gap-1 w-full my-2">
-      <h1 className="w-full text-start text-2xl font-bold text-gray-900 lg:pb-8.25">لیست پروژه ها:</h1>
+      <h1 className="w-full text-start text-2xl font-bold text-gray-900 lg:pb-8.25">
+        لیست پروژه ها:
+      </h1>
       {data && data.projectData && data.projectData.length > 0 ? (
         data.projectData.map((p) => {
           return (

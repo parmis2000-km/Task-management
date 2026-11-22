@@ -1,5 +1,7 @@
-import Profile from "../../components/user/profile/UserProfile";
+import UserGetProfile from "../../components/user/profile/dataManagement/UserGetProfile";
+
+
 
 export default function Userprofile(){
-    return <Profile/>
+    return <UserGetProfile/>
 }

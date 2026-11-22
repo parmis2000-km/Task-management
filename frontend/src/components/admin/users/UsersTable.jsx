@@ -4,28 +4,26 @@ import { VisibilityOutlined } from "@mui/icons-material";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ToPersianDigits } from "../../../utils/toPersianDigits";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { getUsers } from "../../../services/users";
 import { toast } from "react-toastify";
 import DeleteUserBtn from "./DeleteUserBtn";
 
 export default function UsersTable() {
-  const [number, setNumber] = useState();
+  
   const navigate = useNavigate();
   const { data, isError, error } = useQuery({
     queryKey: ["users"],
     queryFn: getUsers,
   });
+  const number = data?.usersList?.length ?? 0;
 
   useEffect(() => {
-    if (data) {
-      setNumber(data.usersList.length);
-    }
     if (isError) {
       toast.error(error.message);
       navigate(data.redirectTo);
     }
-  }, [data, isError, error]);
+  }, [data, isError, error , navigate]);
   return (
     <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
       {/* Table Header */}

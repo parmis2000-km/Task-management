@@ -10,15 +10,15 @@ import { Divider } from "@mui/material";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFnsJalali } from "@mui/x-date-pickers/AdapterDateFnsJalali";
 
-import ProjectData from "./common/ProjectData";
-import ProjectMembers from "./common/ProjectMembers";
+import ProjectData from "../structure/ProjectData";
+import ProjectMembers from "../structure/ProjectMembers";
 
-import ProjectDialog from "./common/ProjectDialog";
-import ProjectButtons from "./common/ProjectButtons";
-import ProjectTasks from "./common/tasks/ProjectTasks";
-import ProjectHeader from "./common/ProjectHeader";
-import { getUsers } from "../../../services/users";
-import { postProject } from "../../../services/projects";
+import ProjectDialog from "../structure/ProjectDialog";
+import ProjectButtons from "../structure/ProjectButtons";
+import ProjectTasks from "../structure/tasks/ProjectTasks";
+import ProjectHeader from "../structure/ProjectHeader";
+import { getUsers } from "../../../../services/users";
+import { postProject } from "../../../../services/projects";
 
 export default function CreateFormPage() {
   const [projectData, setProjectData] = useState({

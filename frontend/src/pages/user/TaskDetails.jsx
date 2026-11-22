@@ -1,5 +1,6 @@
-import TaskDetails from "../../components/user/tasks/task/UserTasksDetail";
+import UserGetOneTask from "../../components/user/tasks/task/UserGetOneTask";
+
 
 export default function UserTaskDetails() {
-  return <TaskDetails />;
+  return <UserGetOneTask />;
 }

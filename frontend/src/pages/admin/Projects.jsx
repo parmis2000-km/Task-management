@@ -1,6 +1,6 @@
+import CreateFormPage from "../../components/admin/project/create/CreateFormPage";
+import ProjectCard from "../../components/admin/project/projectList/ProjectCard";
 
-import CreateFormPage from "../../components/admin/project/CreateFormPage";
-import ProjectCard from "../../components/admin/project/ProjectCard";
 
 export default function Projects() {
   return (

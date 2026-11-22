@@ -28,7 +28,7 @@ export default function TaskStatus({ status, setStatus, taskId , showInDashboard
       toast.success(data.message);
     },
     onError: (error) => {
-      setShowInDashboard()
+
       toast.error(error?.message);
     },
   });

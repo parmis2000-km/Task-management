@@ -2,7 +2,7 @@
 
 import { Link, useNavigate } from "react-router-dom";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
-import DeleteBtn from "../DleteProjectBtn";
+import DeleteBtn from "../projectList/DleteProjectBtn";
 
 export default function ProjectHeader({ mode, initialProjectData, projectId }) {
   const navigate = useNavigate();

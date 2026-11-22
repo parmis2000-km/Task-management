@@ -1,36 +1,40 @@
 // done
 
 import { Divider } from "@mui/material";
-
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFnsJalali } from "@mui/x-date-pickers/AdapterDateFnsJalali";
-
-import { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-
-import { getUsers } from "../../../services/users";
-import Loading from "../../common/Loading";
-import Error from "../../common/Error";
-
-import ProjectData from "./common/ProjectData";
-
-import ProjectMembers from "./common/ProjectMembers";
-import ProjectTasks from "./common/tasks/ProjectTasks";
-import ProjectDialog from "./common/ProjectDialog";
-import ProjectButtons from "./common/ProjectButtons";
-
-import ProjectHeader from "./common/ProjectHeader";
+import { useRef, useState } from "react";
+import { useParams } from "react-router-dom";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import ProjectData from "../structure/ProjectData";
+import ProjectMembers from "../structure/ProjectMembers";
+import ProjectTasks from "../structure/tasks/ProjectTasks";
+import ProjectDialog from "../structure/ProjectDialog";
+import ProjectButtons from "../structure/ProjectButtons";
+import ProjectHeader from "../structure/ProjectHeader";
 import { toast } from "react-toastify";
-import { editOneProject, getOneProject } from "../../../services/projects";
+import { editOneProject } from "../../../../services/projects";
 
-export default function EditFormPage() {
-  const [projectData, setProjectData] = useState({
-    projectName: "",
-    deadline: null,
-    description: "",
-    members: [],
-    task: [],
+export default function EditFormPage({
+  users,
+  data,
+  isPending,
+  selectedMembers,
+  currentUser,
+  
+}) {
+  console.log("edit form page:");
+
+  const [projectData, setProjectData] = useState(() => ({
+    projectName: data.oneProject.projectName,
+
+    description: data.oneProject.description,
+    members: data.oneProject.members,
+    task: data.oneProject.task,
+
+    deadline: data.oneProject.deadline
+      ? new Date(data.oneProject.deadline)
+      : null,
     newTask: {
       taskTitle: "",
       taskPriority: "medium",
@@ -42,41 +46,26 @@ export default function EditFormPage() {
         lastName: "",
       },
     },
-  });
+  }));
   const { projectName, deadline, description, members, task, newTask } =
     projectData;
-  const [initialProjectData, setInitialProjectData] = useState(null);
+  const initialProjectData = {
+    ...data?.oneProject,
+    deadline: data.oneProject.deadline
+      ? new Date(data.oneProject.deadline)
+      : null,
+  };
   const [zod, setZod] = useState({});
   const [openTaskDialog, setOpenTaskDialog] = useState(false);
   const formRef = useRef(null);
   const { projectId } = useParams();
-  const navigate = useNavigate();
+
   const queryClient = useQueryClient();
-
-  const { data, isError, isPending } = useQuery({
-    queryKey: ["project", projectId],
-    queryFn: () => getOneProject(projectId),
-    enabled: !!projectId,
-  });
-
-  const { data: users } = useQuery({
-    queryKey: ["users"],
-    queryFn: getUsers,
-  });
-  const selectedMembers =
-    users?.usersList?.filter((user) =>
-      members?.some((memberId) => memberId === user._id.toString()),
-    ) ?? [];
-
-  const dbuser = users?.usersList?.map((id) => id._id.toString());
-
-  const currentUser = dbuser?.filter((i) =>
-    data?.oneProject?.members?.includes(i),
-  );
 
   const { mutate, isPending: mutatePending } = useMutation({
     mutationKey: ["editProject"],
-    mutationFn: () => editOneProject(projectId, projectData, setZod, initialProjectData),
+    mutationFn: () =>
+      editOneProject(projectId, projectData, setZod, initialProjectData),
     onSuccess: (data) => {
       setZod({});
       queryClient.invalidateQueries({
@@ -93,46 +82,6 @@ export default function EditFormPage() {
       }
     },
   });
-
-  useEffect(() => {
-    if (!isPending && !isError && !data) {
-      navigate("/admin/projects");
-    }
-    if (data?.oneProject) {
-      const dataDeadline = data.oneProject.deadline
-        ? new Date(data.oneProject.deadline)
-        : null;
-
-      setProjectData({
-        ...data.oneProject,
-        deadline: dataDeadline,
-        newTask: {
-          taskTitle: "",
-          taskPriority: "medium",
-          taskDescription: "",
-          status: "not_started",
-          assignedUser: {
-            _id: "",
-            firstName: "",
-            lastName: "",
-          },
-        },
-      });
-
-      setInitialProjectData({
-        ...data?.oneProject,
-        deadline: dataDeadline,
-      });
-    }
-  }, [isPending, isError, navigate, data]);
-
-  if (isPending) {
-    return <Loading />;
-  }
-
-  if (isError) {
-    return <Error />;
-  }
 
   return (
     <LocalizationProvider dateAdapter={AdapterDateFnsJalali}>

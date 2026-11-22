@@ -2,7 +2,8 @@ import { createProject, editProject } from "../schemas/projectSchema";
 
 // admin post projects
 export async function postProject(projectData, setZod) {
-  const { newTask, ...createData } = projectData;
+  const createData = { ...projectData };
+delete createData.newTask;
 
   const parsedData = createProject.safeParse(createData);
 
@@ -101,8 +102,8 @@ export async function editOneProject(
   setZod,
   initialProjectData,
 ) {
-  const { newTask, ...editedData } = projectData;
-
+  const editedData = { ...projectData };
+  delete editedData.newTask;
   const initialData = initialProjectData;
 
   const deadLine = editedData.deadline

@@ -10,6 +10,7 @@ export default function AdminSidebar({ open, setOpen }) {
         <aside className="w-75 h-screen bg-gray-900 text-white">
           <nav className="flex flex-col gap-2 p-5">
             <NavLink
+            onClick={() => setOpen(false)}
               end
               to="/admin"
               className={({ isActive }) =>
@@ -24,6 +25,7 @@ export default function AdminSidebar({ open, setOpen }) {
             </NavLink>
 
             <NavLink
+            onClick={() => setOpen(false)}
               to="/admin/projects"
               className={({ isActive }) =>
                 `flex items-center rounded-lg px-4 py-3 transition-colors ${
@@ -37,6 +39,7 @@ export default function AdminSidebar({ open, setOpen }) {
             </NavLink>
 
             <NavLink
+            onClick={() => setOpen(false)}
               to="/admin/users"
               className={({ isActive }) =>
                 `flex items-center rounded-lg px-4 py-3 transition-colors ${
@@ -50,6 +53,7 @@ export default function AdminSidebar({ open, setOpen }) {
             </NavLink>
 
             <NavLink
+            onClick={() => setOpen(false)}
               to="/admin/profile"
               className={({ isActive }) =>
                 `flex items-center rounded-lg px-4 py-3 transition-colors ${

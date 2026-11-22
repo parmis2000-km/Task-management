@@ -1,7 +1,6 @@
 // done
 
-import { Accordion, AccordionDetails, AccordionSummary } from "@mui/material";
-import { ChevronDown, MessageSquareText } from "lucide-react";
+import {  MessageSquareText } from "lucide-react";
 import DevelopmentPlaceholder from "../../progressing/progressingPlaceholder";
 
 export default function PrivateNotes({messages}) {

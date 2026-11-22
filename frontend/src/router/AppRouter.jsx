@@ -15,11 +15,13 @@ import NotFound from "../pages/NotFound";
 import ProtectedAdmin from "./ProtectedAdminRoute";
 import ProtectedUser from "./ProtectedUserRoute";
 import UserLayout from "../layout/UserLayout";
-import Userprofile from "../pages/user/Profile";
+
 import Tasks from "../pages/user/Tasks";
 import UserTaskDetails from "../pages/user/TaskDetails";
 
 import UserPanel from "../components/user/dashboard/UserPanel";
+import AuthLayout from "../layout/AuthLayout";
+import UserGetProfile from "../components/user/profile/dataManagement/UserGetProfile";
 
 export default function AppRouter() {
   return (
@@ -30,8 +32,10 @@ export default function AppRouter() {
       </Route>
       {/* ورود ثبت نام، بعدا براش لی اوت بزار */}
 
-      <Route path="/sign-in" element={<Signin />} />
-      <Route path="/sign-up" element={<Signup />} />
+      <Route element={<AuthLayout />}>
+        <Route path="/sign-in" element={<Signin />} />
+        <Route path="/sign-up" element={<Signup />} />
+      </Route>
 
       {/* ادمین */}
       <Route
@@ -72,7 +76,7 @@ export default function AppRouter() {
         <Route path="tasks" element={<Tasks />} />
         <Route path="tasks/:taskId" element={<UserTaskDetails />} />
 
-        <Route path="profile" element={<Userprofile />} />
+        <Route path="profile" element={<UserGetProfile />} />
       </Route>
 
       {/* 404 */}

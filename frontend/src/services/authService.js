@@ -70,6 +70,8 @@ export async function signOut(toast) {
     const js = response.json();
     return js;
   } catch (error) {
+    console.log("error in sign out:" , error);
+    
     toast.error("خطا در خروج");
   }
 }

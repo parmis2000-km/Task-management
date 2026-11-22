@@ -5,7 +5,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import { Loader } from "lucide-react";
-import { deleteProject } from "../../../services/projects";
+import { deleteProject } from "../../../../services/projects";
 
 export default function DeleteBtn({ p, onDeleteSuccess }) {
   const queryClient = useQueryClient();

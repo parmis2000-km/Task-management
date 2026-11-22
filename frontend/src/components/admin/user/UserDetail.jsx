@@ -29,7 +29,7 @@ export default function UserDetail() {
       toast.error(error.message);
       navigate(data.redirectTo);
     }
-  }, [data, isError, error]);
+  }, [data, isError, error , navigate]);
   if (isPending) {
     return <Loading />;
   }

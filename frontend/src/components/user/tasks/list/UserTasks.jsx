@@ -1,6 +1,6 @@
 // complete the cancle and complete task buttons!
 
-import { Check, Eye, X } from "lucide-react";
+import {  Eye } from "lucide-react";
 import {
   IconButton,
   Paper,

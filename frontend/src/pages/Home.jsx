@@ -1,9 +1,7 @@
+import HomePage from "../components/home/HomePage";
 
 
 export default function Home() {
-    return  <>
-   
-    <p>صفحه عمومی لوگو نمایش با ساین اوت.</p>
-    </>
+    return  <HomePage/>
     
 }

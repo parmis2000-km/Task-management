@@ -1,4 +1,4 @@
-import z, { array, boolean, date, literal, number, object, string } from "zod";
+import z, { array, boolean, date,  number, object, string } from "zod";
 
 export const taskSchema = object({
   taskTitle: string("لطفا عنوان وظیفه را وارد نمایید.").min(1, "لطفا عنوان وظیفه را وارد نمایید."),
@@ -50,7 +50,7 @@ export const createProject = object({
     }),
   ).min(1, "پر کردن این بخش الزامیست، حداقل یک وظیفه وارد نمایید."),
 }).superRefine((data, ctx) => {
-  data.task.forEach((task, index) => {
+  data.task.forEach((task ) => {
     const isMember = data.members.includes(task.assignedUser._id);
 
     if (!isMember) {
@@ -99,7 +99,7 @@ export const editProject = object({
     }),
   ).min(1, "پر کردن این بخش الزامیست، حداقل یک وظیفه وارد نمایید."),
 }).superRefine((data, ctx) => {
-  data.task.forEach((task, index) => {
+  data.task.forEach((task) => {
     const isMember = data.members.includes(task.assignedUser._id);
 
     if (!isMember) {
